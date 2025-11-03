@@ -1,0 +1,24 @@
+/* Basic styles for the entire page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5; /* Light gray background */
+    color: #333; /* Dark gray text color */
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Styling for the main heading */
+h1 {
+    color: #1a73e8; /* A nice blue color */
+    font-size: 2.5rem; /* Makes the text larger */
+    text-align: center;
+    background-color: #ffffff; /* White background for the heading */
+    padding: 20px 30px;
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
