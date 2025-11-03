@@ -1,24 +1,143 @@
-/* Basic styles for the entire page */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f2f5; /* Light gray background */
-    color: #333; /* Dark gray text color */
-    margin: 0;
-    padding: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    box-sizing: border-box;
+/* --- Variables et réglages globaux --- */
+:root{
+  --bg-speed: 12s;                  /* durée de l'animation du dégradé */
+  --btn-bg: linear-gradient(90deg,#ff7a18,#af002d 50%,#319197);
+  --btn-color: #fff;
+  --btn-radius: 12px;
+  --text-color: #fff;
+  --card-bg: rgba(255,255,255,0.08);
 }
 
-/* Styling for the main heading */
-h1 {
-    color: #1a73e8; /* A nice blue color */
-    font-size: 2.5rem; /* Makes the text larger */
-    text-align: center;
-    background-color: #ffffff; /* White background for the heading */
-    padding: 20px 30px;
-    border-radius: 8px; /* Rounded corners */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+/* Réinitialisation légère */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+/* --- Stage : fond animé centré --- */
+.stage{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  background: linear-gradient(120deg,#0f2027 0%, #203a43 50%, #2c5364 100%);
+  background-size: 300% 300%;
+  animation: gradientShift var(--bg-speed) ease infinite;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Dégradé animé */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Contenu hero (boîte centrale) --- */
+.hero{
+  text-align:center;
+  color:var(--text-color);
+  width:min(980px, 92%);
+  padding:2.4rem;
+  border-radius:16px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Titre et sous-titre */
+.hero__title{
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height:1.08;
+  margin-bottom:0.6rem;
+  letter-spacing: -0.02em;
+  font-weight:700;
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+
+.hero__subtitle{
+  color: rgba(255,255,255,0.85);
+  margin-bottom:1.4rem;
+  font-size: 1rem;
+}
+
+/* Hint */
+.hero__hint{
+  display:block;
+  margin-top:1.2rem;
+  color: rgba(255,255,255,0.65);
+  font-size:0.85rem;
+}
+
+/* --- Bouton animé --- */
+.hero__cta{ margin-top:1rem; }
+
+.btn{
+  display:inline-block;
+  position:relative;
+  padding: .78rem 1.4rem;
+  border-radius: var(--btn-radius);
+  font-weight:600;
+  text-decoration:none;
+  color: var(--btn-color);
+  background: var(--btn-bg);
+  background-size:200% 200%;
+  transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s;
+  box-shadow: 0 8px 28px rgba(50,30,80,0.25), inset 0 -6px 18px rgba(0,0,0,0.12);
+  border: none;
+  cursor:pointer;
+  user-select:none;
+  outline: none;
+}
+
+/* effet de gradient animé sur le bouton */
+.btn{
+  animation: btnGradient 6s ease infinite;
+}
+@keyframes btnGradient{
+  0%{ background-position:0% 50% }
+  50%{ background-position:100% 50% }
+  100%{ background-position:0% 50% }
+}
+
+/* hover & focus accessibles */
+.btn:hover,
+.btn:focus{
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 40px rgba(50,30,80,0.32), inset 0 -6px 18px rgba(0,0,0,0.08);
+}
+
+/* effet "glow" lorsque maintenu (active) */
+.btn:active{
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.45);
+}
+
+/* Ajout d'une bordure lumineuse en pseudo-élément */
+.btn::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  z-index:-1;
+  filter: blur(10px);
+  opacity:0.7;
+  transition: opacity .2s;
+}
+.btn:hover::after,
+.btn:focus::after{ opacity:1 }
+
+/* Réduction des animations pour les utilisateurs préférant l'économie de mouvement */
+@media (prefers-reduced-motion: reduce){
+  .stage, .btn { animation: none; transition: none; }
+}
+
+/* Responsive tweaks */
+@media (max-width:520px){
+  .hero{ padding:1.6rem; border-radius:12px; }
+  .btn{ padding:.6rem 1rem; font-size:.96rem }
 }
